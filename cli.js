@@ -1,7 +1,16 @@
-const expression = process.argv.slice(2).join(' ').concat(';');
+const { Parser } = require('expr-eval');
+
+const expression = process.argv.slice(2).join(' ').trim();
+if (!expression) {
+  console.error('Usage: node cli.js <math expression>');
+  process.exit(1);
+}
+
 try {
-  console.log(eval(expression));
-} catch {
-  console.log(`Error: Unable to evaluation ${expression}. Maybe try that again?`);
+  const parser = new Parser();
+  const result = parser.evaluate(expression);
+  console.log(result);
+} catch (err) {
+  console.error(`Error: Unable to evaluate "${expression}". ${err.message}`);
   process.exit(1);
 }
