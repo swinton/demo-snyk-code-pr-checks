@@ -1,4 +1,4 @@
-const { Parser } = require('expr-eval');
+const { Parser } = require('expr-eval-fork');
 
 const expression = process.argv.slice(2).join(' ').trim();
 if (!expression) {
